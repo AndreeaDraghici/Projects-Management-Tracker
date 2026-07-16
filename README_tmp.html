@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="task-management-and-tracking-system">Task Management and Tracking System</h1>
+<p>A full-stack web application for software project management. Built with <strong>Django REST Framework</strong> (backend) and <strong>React + Vite</strong> (frontend), using <strong>JWT authentication</strong> and <strong>SQLite</strong> as the database.</p>
+<hr>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#features">Features</a></li>
+<li><a href="#tech-stack">Tech Stack</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#first-time-setup-current-machine">First-Time Setup (Current Machine)</a></li>
+<li><a href="#moving-the-app-to-another-laptop">Moving the App to Another Laptop</a></li>
+<li><a href="#running-the-application">Running the Application</a></li>
+<li><a href="#application-pages">Application Pages</a></li>
+<li><a href="#api-reference">API Reference</a></li>
+<li><a href="#default-credentials">Default Credentials</a></li>
+<li><a href="#re-seeding-the-database">Re-seeding the Database</a></li>
+</ol>
+<hr>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Dashboard</strong> – KPI cards, status donut chart, items-by-type bar chart, priority breakdown, completion rate, <strong>Export to Excel</strong></li>
+<li><strong>Kanban Board</strong> – Drag-and-drop board with 4 columns (New, In Progress, Done, Blocked); click cards to edit, drag to change status</li>
+<li><strong>Work Items</strong> – Create, edit, filter, and track items (User Story, Task, Bug, Test Case)</li>
+<li><strong>Backlog</strong> – Full backlog view with filtering and bulk management</li>
+<li><strong>Projects &amp; Sprints</strong> – Organize work into projects and time-boxed sprints</li>
+<li><strong>Features / Epics</strong> – Group related work items under a feature</li>
+<li><strong>Audit Log</strong> – Every status change is automatically recorded</li>
+<li><strong>Comments</strong> – Threaded comments on each work item</li>
+<li><strong>Notifications</strong> – In-app bell notifications for assignments and comments</li>
+<li><strong>User Registration &amp; Login</strong> – JWT-based authentication with auto token refresh</li>
+</ul>
+<hr>
+<h2 id="tech-stack">Tech Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>Python 3.x, Django 4.2, Django REST Framework, SimpleJWT, django-cors-headers</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>React 18, Vite 5, Material UI v5, Recharts, Axios, xlsx (SheetJS)</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQLite (file: <code>db.sqlite3</code>)</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>JWT (JSON Web Tokens) — 8h access / 1d refresh</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="project-structure">Project Structure</h2>
+<pre class="hljs"><code><div>issue_tracker/
+│
+├── backend/                    # Django configuration package
+│   ├── settings.py             # All Django settings (DB, JWT, CORS, etc.)
+│   ├── urls.py                 # Root URL configuration
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── tracker/                    # Main Django application
+│   ├── models.py               # Project, Sprint, Feature, WorkItem, AuditLog, Comment, Notification
+│   ├── serializers.py          # DRF serializers for all models
+│   ├── views.py                # ViewSets + dashboard_stats + register + me
+│   ├── signals.py              # Auto-creates audit log entries on WorkItem changes
+│   ├── urls.py                 # API route registrations
+│   └── migrations/             # Database migration files
+│
+├── frontend/                   # React SPA (Single Page Application)
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── DashboardPage.jsx       # Charts, KPIs, Excel export
+│   │   │   ├── KanbanPage.jsx          # Drag-and-drop Kanban board
+│   │   │   ├── WorkItemsPage.jsx       # Work items list &amp; management
+│   │   │   ├── BacklogPage.jsx         # Backlog view
+│   │   │   ├── LoginPage.jsx
+│   │   │   └── RegisterPage.jsx
+│   │   ├── components/
+│   │   │   ├── Layout.jsx              # Dark sidebar navigation (no AppBar)
+│   │   │   ├── NotificationBell.jsx
+│   │   │   └── WorkItemFormFields.jsx
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx         # Login / logout / token storage
+│   │   ├── services/
+│   │   │   └── api.js                  # Axios instance with JWT interceptors
+│   │   ├── App.jsx                     # Routes
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js                  # Dev server on :5173, proxy /api -&gt; :8000
+│
+├── db.sqlite3                  # SQLite database file
+├── manage.py                   # Django management CLI
+├── seed.py                     # Populates DB with sample projects, sprints, work items
+├── start_all.bat               # Start both backend + frontend with one double-click
+├── start_backend.bat           # Start Django only
+└── start_frontend.bat          # Start React only
+</div></code></pre>
+<hr>
+<h2 id="first-time-setup-current-machine">First-Time Setup (Current Machine)</h2>
+<blockquote>
+<p>Follow these steps only if you have never set up this project before.</p>
+</blockquote>
+<h3 id="prerequisites">Prerequisites</h3>
+<p>Make sure the following are installed on the machine:</p>
+<ul>
+<li><strong>Python 3.10+</strong> — https://www.python.org/downloads/ (check &quot;Add Python to PATH&quot; during install)</li>
+<li><strong>Node.js 18+</strong> (includes npm) — https://nodejs.org/</li>
+</ul>
+<p>Verify installations:</p>
+<pre class="hljs"><code><div>python <span class="hljs-literal">--version</span>
+node <span class="hljs-literal">--version</span>
+npm <span class="hljs-literal">--version</span>
+</div></code></pre>
+<hr>
+<h3 id="step-1--create-python-virtual-environment">Step 1 — Create Python Virtual Environment</h3>
+<p>Open a terminal in the project root folder (<code>issue_tracker/</code>):</p>
+<pre class="hljs"><code><div>python <span class="hljs-literal">-m</span> venv venv
+</div></code></pre>
+<h3 id="step-2--activate-the-virtual-environment">Step 2 — Activate the Virtual Environment</h3>
+<pre class="hljs"><code><div>venv\Scripts\activate
+</div></code></pre>
+<blockquote>
+<p>Your prompt should change to show <code>(venv)</code> at the start.</p>
+</blockquote>
+<h3 id="step-3--install-python-dependencies">Step 3 — Install Python Dependencies</h3>
+<pre class="hljs"><code><div>pip install django djangorestframework djangorestframework<span class="hljs-literal">-simplejwt</span> django<span class="hljs-literal">-cors-headers</span>
+</div></code></pre>
+<h3 id="step-4--run-database-migrations">Step 4 — Run Database Migrations</h3>
+<pre class="hljs"><code><div>python manage.py migrate
+</div></code></pre>
+<h3 id="step-5--optional-seed-the-database-with-sample-data">Step 5 — (Optional) Seed the Database with Sample Data</h3>
+<pre class="hljs"><code><div>python seed.py
+</div></code></pre>
+<p>This creates:</p>
+<ul>
+<li>Superuser <code>admin</code> / <code>admin1234</code></li>
+<li>Sample users: <code>alice</code>, <code>bob</code>, <code>carol</code> (password: <code>pass1234</code>)</li>
+<li>Sample projects, sprints, features, and work items</li>
+</ul>
+<h3 id="step-6--install-frontend-dependencies">Step 6 — Install Frontend Dependencies</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">cd</span> frontend
+npm install
+<span class="hljs-built_in">cd</span> ..
+</div></code></pre>
+<hr>
+<h2 id="moving-the-app-to-another-laptop">Moving the App to Another Laptop</h2>
+<p>Follow these steps to fully transfer and run the application on a new machine.</p>
+<h3 id="step-1--copy-the-project">Step 1 — Copy the Project</h3>
+<p>Copy the entire <code>issue_tracker</code> folder to the new machine (USB drive, network share, or git clone).</p>
+<blockquote>
+<p><strong>Important:</strong> You can include or exclude <code>db.sqlite3</code>:</p>
+<ul>
+<li><strong>Include it</strong> if you want to keep all existing data.</li>
+<li><strong>Exclude it</strong> if you want a fresh database on the new machine.</li>
+</ul>
+</blockquote>
+<p>The <code>venv/</code> folder does <strong>not</strong> need to be copied — you will recreate it on the new machine.</p>
+<h3 id="step-2--install-prerequisites-on-the-new-machine">Step 2 — Install Prerequisites on the New Machine</h3>
+<ul>
+<li><strong>Python 3.10+</strong> — https://www.python.org/downloads/
+<ul>
+<li>During installation: check <strong>&quot;Add Python to PATH&quot;</strong></li>
+</ul>
+</li>
+<li><strong>Node.js 18+</strong> — https://nodejs.org/</li>
+</ul>
+<p>Verify:</p>
+<pre class="hljs"><code><div>python <span class="hljs-literal">--version</span>
+node <span class="hljs-literal">--version</span>
+npm <span class="hljs-literal">--version</span>
+</div></code></pre>
+<h3 id="step-3--open-a-terminal-in-the-project-folder">Step 3 — Open a Terminal in the Project Folder</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">cd</span> C:\path\to\issue_tracker
+</div></code></pre>
+<h3 id="step-4--create-a-new-virtual-environment">Step 4 — Create a New Virtual Environment</h3>
+<pre class="hljs"><code><div>python <span class="hljs-literal">-m</span> venv venv
+</div></code></pre>
+<h3 id="step-5--activate-the-virtual-environment">Step 5 — Activate the Virtual Environment</h3>
+<pre class="hljs"><code><div>venv\Scripts\activate
+</div></code></pre>
+<h3 id="step-6--install-python-dependencies">Step 6 — Install Python Dependencies</h3>
+<pre class="hljs"><code><div>pip install django djangorestframework djangorestframework<span class="hljs-literal">-simplejwt</span> django<span class="hljs-literal">-cors-headers</span>
+</div></code></pre>
+<h3 id="step-7--apply-database-migrations">Step 7 — Apply Database Migrations</h3>
+<pre class="hljs"><code><div>python manage.py migrate
+</div></code></pre>
+<h3 id="step-8--optional-seed-sample-data">Step 8 — (Optional) Seed Sample Data</h3>
+<p>If you did not copy <code>db.sqlite3</code>, or want a fresh start:</p>
+<pre class="hljs"><code><div>python seed.py
+</div></code></pre>
+<h3 id="step-9--install-frontend-dependencies">Step 9 — Install Frontend Dependencies</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">cd</span> frontend
+npm install
+<span class="hljs-built_in">cd</span> ..
+</div></code></pre>
+<h3 id="step-10--start-the-application">Step 10 — Start the Application</h3>
+<p>Double-click <code>start_all.bat</code> in File Explorer, or run from terminal:</p>
+<pre class="hljs"><code><div>.\start_all.bat
+</div></code></pre>
+<hr>
+<h2 id="running-the-application">Running the Application</h2>
+<h3 id="quickest-way--double-click">Quickest way — double-click:</h3>
+<pre class="hljs"><code><div>start_all.bat
+</div></code></pre>
+<p>This opens two terminal windows:</p>
+<ul>
+<li><strong>Backend</strong> (Django) on <code>http://localhost:8000</code></li>
+<li><strong>Frontend</strong> (React) on <code>http://localhost:5173</code></li>
+</ul>
+<h3 id="manual-start-separate-terminals">Manual start (separate terminals):</h3>
+<p><strong>Terminal 1 — Backend:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-built_in">cd</span> issue_tracker
+venv\Scripts\activate
+python manage.py runserver <span class="hljs-number">8000</span>
+</div></code></pre>
+<p><strong>Terminal 2 — Frontend:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-built_in">cd</span> issue_tracker\frontend
+npm run dev
+</div></code></pre>
+<h3 id="access-points">Access points:</h3>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>App (UI)</strong></td>
+<td>http://localhost:5173</td>
+</tr>
+<tr>
+<td><strong>Backend API</strong></td>
+<td>http://localhost:8000/api/</td>
+</tr>
+<tr>
+<td><strong>Django Admin</strong></td>
+<td>http://localhost:8000/admin/</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="application-pages">Application Pages</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Route</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login</td>
+<td><code>/login</code></td>
+<td>JWT login with auto token refresh</td>
+</tr>
+<tr>
+<td>Register</td>
+<td><code>/register</code></td>
+<td>Create a new user account</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code>/dashboard</code></td>
+<td>KPI cards, charts by status/type/priority, Excel export</td>
+</tr>
+<tr>
+<td>Kanban</td>
+<td><code>/kanban</code></td>
+<td>Drag-and-drop board; drag cards to change status</td>
+</tr>
+<tr>
+<td>Work Items</td>
+<td><code>/workitems</code></td>
+<td>Create, edit, filter, and update work items</td>
+</tr>
+<tr>
+<td>Backlog</td>
+<td><code>/backlog</code></td>
+<td>Full backlog view with filtering</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dashboard--excel-export">Dashboard — Excel Export</h3>
+<p>Click the <strong>&quot;Export Excel&quot;</strong> button (top right of the Dashboard) to download a <code>.xlsx</code> file with 4 sheets:</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Summary</strong></td>
+<td>Projects, Features, Total items, Completion %, status breakdown</td>
+</tr>
+<tr>
+<td><strong>Status Distribution</strong></td>
+<td>New / In Progress / Done / Blocked counts and percentages</td>
+</tr>
+<tr>
+<td><strong>Items by Type</strong></td>
+<td>User Story / Task / Bug / Test Case counts</td>
+</tr>
+<tr>
+<td><strong>Items by Priority</strong></td>
+<td>Critical / High / Medium / Low counts</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="api-reference">API Reference</h2>
+<p>All endpoints are prefixed with <code>/api/</code>. Authentication is required — send <code>Authorization: Bearer &lt;token&gt;</code> header.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/token/</code></td>
+<td>Login — returns access + refresh JWT</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/token/refresh/</code></td>
+<td>Refresh expired access token</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/register/</code></td>
+<td>Register new user</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/me/</code></td>
+<td>Current user info</td>
+</tr>
+<tr>
+<td><code>GET / POST</code></td>
+<td><code>/api/projects/</code></td>
+<td>List / create projects</td>
+</tr>
+<tr>
+<td><code>GET / POST</code></td>
+<td><code>/api/sprints/</code></td>
+<td>List / create sprints</td>
+</tr>
+<tr>
+<td><code>GET / POST</code></td>
+<td><code>/api/features/</code></td>
+<td>List / create features</td>
+</tr>
+<tr>
+<td><code>GET / POST</code></td>
+<td><code>/api/workitems/</code></td>
+<td>List / create work items</td>
+</tr>
+<tr>
+<td><code>GET/PATCH/DELETE</code></td>
+<td><code>/api/workitems/{id}/</code></td>
+<td>Retrieve / update / delete item</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/auditlogs/</code></td>
+<td>List audit log entries</td>
+</tr>
+<tr>
+<td><code>GET / POST</code></td>
+<td><code>/api/comments/</code></td>
+<td>List / create comments</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/notifications/</code></td>
+<td>List notifications for current user</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/dashboard-stats/</code></td>
+<td>KPI data for the dashboard</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="default-credentials">Default Credentials</h2>
+<table>
+<thead>
+<tr>
+<th>Username</th>
+<th>Password</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admin</code></td>
+<td><code>admin1234</code></td>
+<td>Superuser (Django Admin access)</td>
+</tr>
+<tr>
+<td><code>alice</code></td>
+<td><code>pass1234</code></td>
+<td>Developer</td>
+</tr>
+<tr>
+<td><code>bob</code></td>
+<td><code>pass1234</code></td>
+<td>Developer</td>
+</tr>
+<tr>
+<td><code>carol</code></td>
+<td><code>pass1234</code></td>
+<td>Manager</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>These accounts are created by <code>seed.py</code>. If you skipped the seed step, create the admin manually:</p>
+<pre class="hljs"><code><div>python manage.py createsuperuser
+</div></code></pre>
+</blockquote>
+<hr>
+<h2 id="re-seeding-the-database">Re-seeding the Database</h2>
+<p>To fully reset and repopulate with sample data:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># With venv active, from the project root:</span>
+<span class="hljs-built_in">del</span> db.sqlite3
+python manage.py migrate
+python seed.py
+</div></code></pre>
+<hr>
+<h2 id="work-item-reference">Work Item Reference</h2>
+<p><strong>Types:</strong> <code>User Story</code>, <code>Task</code>, <code>Bug</code>, <code>Test Case</code></p>
+<p><strong>Statuses:</strong> <code>New</code> → <code>In Progress</code> → <code>Done</code> / <code>Blocked</code></p>
+<p><strong>Priorities:</strong> <code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Critical</code></p>
+<hr>
+<h2 id="notes">Notes</h2>
+<ul>
+<li><code>db.sqlite3</code> is the entire database — <strong>back it up</strong> before deleting or replacing it.</li>
+<li>The <code>venv/</code> folder is machine-specific. Never copy it between machines — always recreate it with <code>python -m venv venv</code>.</li>
+<li>The frontend automatically proxies all <code>/api/</code> requests to <code>http://127.0.0.1:8000</code> during development (configured in <code>vite.config.js</code>).</li>
+<li>JWT access tokens expire after <strong>8 hours</strong>. The app refreshes them automatically using the refresh token (valid for <strong>1 day</strong>).</li>
+</ul>
+
+</body>
+</html>
